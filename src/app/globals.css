@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for PDF annotation app */
+
+/* Ensure proper PDF rendering */
+.react-pdf__Page {
+  @apply relative;
+}
+
+.react-pdf__Page__canvas {
+  @apply block max-w-full h-auto;
+}
+
+/* Annotation layer styles */
+.annotation-layer {
+  @apply absolute inset-0 pointer-events-none;
+}
+
+.annotation-layer.interactive {
+  @apply pointer-events-auto;
+}
+
+/* Custom scrollbar for better UX */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f9fafb;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+input:focus-visible {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+/* Toolbar button states */
+.toolbar-button {
+  @apply inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors;
+}
+
+.toolbar-button:disabled {
+  @apply opacity-50 cursor-not-allowed bg-gray-50;
+}
+
+.toolbar-button.active {
+  @apply bg-blue-600 text-white border-blue-600;
+}
+
+/* Animation for drawing feedback */
+@keyframes draw-feedback {
+  0% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.5; }
+}
+
+.drawing-feedback {
+  animation: draw-feedback 1s ease-in-out infinite;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  @apply animate-spin rounded-full border-b-2 border-blue-600;
+}
+
+/* Error message styles */
+.error-message {
+  @apply text-red-600 bg-red-50 border border-red-200 rounded-md p-3 text-sm;
+}
+
+/* Success message styles */
+.success-message {
+  @apply text-green-600 bg-green-50 border border-green-200 rounded-md p-3 text-sm;
+}
+
+
+
+/* PDF page container */
+.pdf-page-container {
+  @apply relative inline-block border border-gray-300 shadow-lg bg-white;
+}
+
+/* Ensure proper stacking of layers */
+.pdf-viewer-container {
+  @apply relative;
+  z-index: 1;
+}
+
+.annotation-overlay {
+  z-index: 2;
+}
+
+.toolbar-container {
+  z-index: 10;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .toolbar-container {
+    @apply flex-wrap gap-2;
+  }
+  
+  .toolbar-section {
+    @apply flex-shrink-0;
+  }
+  
+  .page-navigation {
+    @apply order-last w-full justify-center mt-2;
+  }
+}
+
+/* Print styles */
+@media print {
+  .toolbar-container,
+  .annotation-overlay {
+    display: none !important;
+  }
+  
+  .pdf-page-container {
+    @apply border-none shadow-none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .annotation-layer .annotation {
+    @apply border-4;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .drawing-feedback,
+  .loading-spinner {
+    animation: none;
+  }
+  
+  * {
+    transition: none !important;
+  }
+}
+
+/* Dark mode support (if needed in the future) */
+@media (prefers-color-scheme: dark) {
+  .pdf-viewer-container {
+    @apply bg-gray-900;
+  }
+  
+  .toolbar-container {
+    @apply bg-gray-800 border-gray-700;
+  }
+}
+
+/* Utility classes */
+.select-none {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.cursor-crosshair {
+  cursor: crosshair;
+}
+
+.cursor-grab {
+  cursor: grab;
+}
+
+.cursor-grabbing {
+  cursor: grabbing;
+}
+
+/* Resize handle styles */
+.resize-handle {
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.resize-handle:hover {
+  background-color: #2563eb;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.resize-handle:active {
+  background-color: #1d4ed8;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Close icon styles */
+.close-icon {
+  pointer-events: auto;
+  z-index: 25;
+}
+
+.close-icon:hover {
+  background-color: #dc2626;
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.close-icon:active {
+  background-color: #b91c1c;
+  transform: translate(-50%, -50%) scale(1.05);
+}
